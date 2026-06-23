@@ -32,3 +32,16 @@ function getAvgPay() {
 
 const avg = getAvgPay();
 
+function freelancerCard(freelancer) {
+    let card = document.createElement('div')
+    let cardName = document.createElement('h2')
+    let cardJob = document.createElement('p')
+    let cardPay = document.createElement('p')
+    cardName.textContent = freelancer.name
+    cardJob.textContent = freelancer.occupation
+    cardPay.textContent = freelancer.rate
+    card.appendChild(cardName)
+    card.appendChild(cardJob)
+    card.appendChild(cardPay)
+    return card
+} 

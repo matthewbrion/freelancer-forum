@@ -45,3 +45,23 @@ function freelancerCard(freelancer) {
     card.appendChild(cardPay)
     return card
 } 
+
+function freelancerArray() {
+    let cardDeck = document.createElement('div')
+    for (let i = 0; i < freelancers.length; i++) {
+        cardDeck.appendChild(freelancerCard(freelancers[i]))
+    } return cardDeck
+}
+
+function displayAvg () {
+    let payCard = document.createElement('div')
+    payCard.textContent = avg
+    return payCard
+}
+
+function render() {
+    document.body.appendChild(freelancerArray())
+    document.body.appendChild(displayAvg())
+}
+
+render()

@@ -34,15 +34,42 @@ const avg = getAvgPay();
 
 function freelancerCard(freelancer) {
     let card = document.createElement('div')
-    let cardName = document.createElement('h2')
-    let cardJob = document.createElement('p')
-    let cardPay = document.createElement('p')
+    card.style.border = '10px solid #09C8B8'
+    
+    let nameRow = document.createElement('div')
+    nameRow.style.display = 'flex'
+    nameRow.style.gap = '1em'
+    let emptyName = document.createElement('h3')
+    let cardName = document.createElement('p')
+    emptyName.textContent = "Name"
     cardName.textContent = freelancer.name
+    nameRow.appendChild(emptyName)
+    nameRow.appendChild(cardName)
+    
+    let jobRow = document.createElement('div')
+    jobRow.style.display = 'flex'
+    jobRow.style.gap = '1em'
+    let emptyJob = document.createElement('h3')
+    let cardJob = document.createElement('p')
+    emptyJob.textContent = "Occupation"
     cardJob.textContent = freelancer.occupation
-    cardPay.textContent = freelancer.rate
-    card.appendChild(cardName)
-    card.appendChild(cardJob)
-    card.appendChild(cardPay)
+    jobRow.appendChild(emptyJob)
+    jobRow.appendChild(cardJob)
+
+    let payRow = document.createElement('div')
+    payRow.style.display = 'flex'
+    payRow.style.gap = '1em'
+    let emptyPay = document.createElement('h3')
+    let cardPay = document.createElement('p')
+    emptyPay.textContent = "Pay"
+    cardPay.textContent = `$${freelancer.rate}`
+    payRow.appendChild(emptyPay)
+    payRow.appendChild(cardPay)
+
+    card.appendChild(nameRow)
+    card.appendChild(jobRow)
+    card.appendChild(payRow)
+
     return card
 } 
 
@@ -55,13 +82,15 @@ function freelancerArray() {
 
 function displayAvg () {
     let payCard = document.createElement('div')
-    payCard.textContent = avg
+    payCard.style.textAlign = 'center'
+    payCard.style.fontSize = '2em'
+    payCard.textContent = `The average rate is $${avg}.`
     return payCard
 }
 
 function render() {
-    document.body.appendChild(freelancerArray())
     document.body.appendChild(displayAvg())
+    document.body.appendChild(freelancerArray())
 }
 
 render()
